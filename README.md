@@ -1,7 +1,7 @@
 # When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction
 
 [![arXiv](https://img.shields.io/badge/arXiv-Preprint-b31b1b.svg)](#citation)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Daily%20Papers-FFD21E.svg)](#citation)
+[![Hugging Face Dataset](https://img.shields.io/badge/🤗%20Dataset-subagent--study--data-FFD21E.svg)](https://huggingface.co/datasets/cogito233/subagent-study-data)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Zhiheng Lyu, Chengyu Yin, Lingming Zhang**  
@@ -61,7 +61,7 @@ subagent-study/
 
 ## Dataset & Trajectory Archives
 
-Raw agent rollouts, per-snapshot score tables, per-test pass/fail results, and derived trajectory datasets are packaged separately as zstd-compressed archives (hosted externally on Hugging Face Datasets, linked once uploaded):
+Raw agent rollouts, per-snapshot score tables, per-test pass/fail results, and derived trajectory datasets are hosted on Hugging Face Datasets: **[`cogito233/subagent-study-data`](https://huggingface.co/datasets/cogito233/subagent-study-data)** (see [`docs/DATASET_MAPPING.md`](docs/DATASET_MAPPING.md) for the arm/run naming map):
 
 | Archive | Contents |
 | :--- | :--- |
