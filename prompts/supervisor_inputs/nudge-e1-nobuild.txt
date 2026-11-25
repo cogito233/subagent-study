@@ -1,0 +1,3 @@
+Budget check: {H} h {M} min of the 4 h wall-clock budget remain. The workspace is NOT final.
+Your ./compile.sh does not produce a working ./executable right now, so nothing could be compared against the reference program.
+Continue working on the task. Do not stop.

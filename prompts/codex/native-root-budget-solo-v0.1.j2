@@ -1,0 +1,14 @@
+{{ instruction }}
+
+Optimize for strong-root tool efficiency while preserving final quality:
+- Use at most five exec calls to map the repository, identify the likely change surface, and choose
+  an implementation and verification plan.
+- Avoid repeating repository searches, builds, installations, or tests that have already produced
+  usable evidence unless a later result creates a concrete contradiction.
+- Batch related inspection and edits when this does not obscure failures.
+- Reserve the end of the run for one targeted acceptance check and one final repository-level check.
+- Aim to finish within twenty exec calls. Exceed this budget only after identifying which evidence
+  is missing or inconsistent and why another tool call is necessary.
+
+You remain responsible for directly completing the task. Success includes reducing tool work rather
+than merely shortening the final explanation.

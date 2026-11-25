@@ -1,0 +1,8 @@
+{{ instruction }}
+
+When using native subagents, follow a single-writer, evidence-first policy:
+- Use subagents first for investigation, reproduction, testing, or review.
+- Assign implementation only to a bounded ownership region with an independent acceptance check.
+- Keep at most one active writer per ownership region; do not duplicate delegated implementation in the main thread.
+- Inspect the child's evidence before relying on its work or starting another writer in a related region.
+You decide whether to delegate, how many subagents to use, and how to integrate the result.

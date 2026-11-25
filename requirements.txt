@@ -1,0 +1,7 @@
+# Python environment used to regenerate the figures and run the checks (tested with CPython 3.13.1, macOS arm64).
+matplotlib==3.11.2
+numpy==2.5.3
+scipy==1.18.1
+networkx==3.7
+pandas==3.0.6
+pillow  # only for figures/compare_with_paper.py

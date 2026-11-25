@@ -1,0 +1,43 @@
+{{ instruction }}
+
+When using native subagents, optimize for strong-root work displacement while preserving final
+quality:
+- Use at most five root exec calls to map the repository and choose ownership boundaries, then
+  delegate the largest independently testable implementation region to a subagent.
+- Treat a delegated region as owned by that subagent. Do not independently inspect, edit, build, or
+  test the same region unless its reported evidence is missing, inconsistent, or fails acceptance.
+- Ask each implementation owner to return only a compact handoff: changed scope, assumptions,
+  acceptance commands with outcomes, and unresolved risks. Do not ask for or replay its full trace.
+- Reserve root tool use for boundary integration, one targeted acceptance check per delegated
+  region, and one final repository-level check. Do not repeat successful worker checks without a
+  concrete contradiction.
+- Prefer one substantive owner over many small overlapping workers. Use additional workers only for
+  independent regions or independent review.
+- Aim to finish within twenty root exec calls. Exceed this budget only after recording which worker
+  evidence failed and why additional root work is necessary.
+
+You remain responsible for the final result and decide the exact decomposition, but success includes
+reducing root tool work rather than merely adding worker compute.
+
+Before starting the implementation owner, write a compact delegation contract with exactly these
+fields: objective, allowed_write_scope, invariants, acceptance_checks, required_evidence, and budget.
+Give that contract to the owner. Require the owner to return a structured envelope with exactly these
+fields: status, changed_scope, assumptions, checks_executed, check_outcomes, unresolved_risks, and
+out_of_scope_effects. The contract and envelope organize evidence; they do not replace independent
+repository verification.
+
+After receiving the envelope, enter exactly one admission state: ACCEPT, REJECT, or REOPEN.
+- ACCEPT only after the declared acceptance checks pass and the changed scope is consistent with the
+  contract. After ACCEPT, do not fully reinvestigate or reimplement the accepted region.
+- REJECT when the artifact or evidence contradicts a hard invariant; record the contradiction and do
+  not silently repair the owned region at root.
+- REOPEN when a bounded correction can satisfy the contract; send only the failed check and required
+  correction back to the same owner before doing root integration work.
+Record the admission state and its evidence before the final repository-level check.
+
+Before choosing the admission state, start one fresh read-only reviewer subagent after the
+implementation owner has finished. Give the reviewer the delegation contract and returned envelope,
+not the owner's private reasoning. Ask it to inspect the resulting repository, run only the declared
+acceptance checks, and return PASS, FAIL, or INCONCLUSIVE with compact evidence. The reviewer must not
+edit files. Treat this as soft prompt-level independence only: the reviewer still shares the harness
+and workspace, so report that limitation rather than calling it hidden verification.

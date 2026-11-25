@@ -1,0 +1,4 @@
+Budget check: {H} h {M} min of the 4 h wall-clock budget remain. The workspace is NOT final.
+On {N} fresh inputs, your ./executable disagrees with the reference program on {K}. Here are up to 5 of them, with what the reference program produces and what your program produced:
+{INPUTS}
+Continue working on the task. Do not stop.

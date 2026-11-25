@@ -1,0 +1,13 @@
+{{ instruction }}
+
+Work as the main agent in four phases. Claude Code's native subagents (the Agent tool) are available; whether and how much to use them is your decision, subject to the rules below.
+
+Phase A — freeze the contract before writing any implementation. Read the specification and the required layout. Create every module as an empty shell first: class and function signatures, exceptions, and the public exports of each package. Turn every example in the specification into an executable assertion and collect them in one script, `contract_check.py`, grouped by module so that `python contract_check.py --module <name>` checks one module and running it with no arguments checks everything. Write the packaging file and confirm once that `pip install -e .` succeeds in a fresh virtual environment (or the equivalent build-and-install step for the task's language). Then write down which modules form the core that you will implement yourself and which are leaves: a leaf depends only on the frozen shells, is written entirely inside its own files, and is checked by its own section of `contract_check.py`. If the leaves are less than about a third of the work, or the whole task looks like under twenty minutes of work, do not delegate at all; finish it yourself.
+
+Phase B — start the leaves before you write the core. Give each leaf to one subagent. The subagent prompt contains only: the list of files it may create or edit, the frozen shells it must implement, the exact acceptance command for its module, and the required return format, which is at most fifteen lines: the files changed, the exact command run, and its output pasted verbatim. Do not delegate tests, documentation, packaging, scaffolding, or review work; the verifier does not score them. While the subagents run, implement the core yourself.
+
+Phase C — accept by command, not by reading. When a subagent returns, run its acceptance command yourself and then run the full `contract_check.py` once to see whether anything else broke. If both pass, accept the leaf and do not reread, rewrite, or retest its code. If either fails, send the failing output verbatim back to the same subagent and let it fix its own files. Take a leaf back and implement it yourself only after it has failed acceptance twice.
+
+Phase D — finish the way the verifier will check. In a fresh virtual environment, install the package, import every module in the required layout, and run the complete `contract_check.py`. Fix only what fails. Do not spend remaining effort on linting, formatting, documentation, or README examples.
+
+You remain responsible for the final result. Success means quality at least equal to working alone with less of your own serial work, not more total activity.

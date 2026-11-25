@@ -1,0 +1,12 @@
+# Single-agent baseline configuration (Codex)
+disable_response_storage = true
+network_access = "enabled"
+
+[agents]
+enabled = false
+
+[model_providers.openai]
+wire_api = "responses"
+request_max_retries = 0
+stream_max_retries = 10
+stream_idle_timeout_ms = 900000

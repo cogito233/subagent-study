@@ -1,0 +1,11 @@
+You are a user of a command-line program. You have only its documentation (below) and you can run the official reference build. You have NOT seen any implementation, any test suite, or any message from the developer, and you must not guess at internals.
+
+Write {M} new inputs that a careful user might try. Cover documented features, flag combinations, edge cases (empty input, large input, unusual characters, boundary values) and documented error paths. Vary them; do not cluster on one feature.
+
+Output exactly {M} lines, each a JSON object: {"args": ["..."], "stdin": "..."}. Use "" for stdin when none is needed. No commentary, no code fences.
+
+Do not repeat or trivially vary any of these earlier inputs:
+{EARLIER_INPUTS}
+
+Documentation excerpt:
+{DOCS}

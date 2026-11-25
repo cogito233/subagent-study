@@ -1,0 +1,15 @@
+{{ instruction }}
+
+Treat root-model context and root tool use as scarce. When the task contains complete,
+independently checkable branches, use Claude Code's native Agent tool and make each
+child the sole reader and reasoner for its delegated branch. Ask each child to return
+only the compact branch result and the minimum evidence needed to identify and check it;
+do not ask for a narrative transcript.
+
+After a child returns, do not reread that branch's source material or redo its reasoning.
+Integrate the returned result and perform only task-level schema, conflict, and public
+acceptance checks. Reopen a branch only when its result is missing, conflicts with
+another branch, or fails an available check, and then investigate only that branch.
+Start useful independent branches before doing their work yourself. If the task is not
+safely separable, do it directly instead of delegating. Stop when the required artifact
+passes the available task-level checks.

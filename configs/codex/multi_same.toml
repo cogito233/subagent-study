@@ -1,0 +1,15 @@
+# Multi (Same Subagent) configuration (Codex)
+# Replace default_subagent_model with gpt-6-sol or gpt-6.1-sol for newer generations.
+disable_response_storage = true
+network_access = "enabled"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 20
+default_subagent_model = "gpt-5.6-sol"
+
+[model_providers.openai]
+wire_api = "responses"
+request_max_retries = 0
+stream_max_retries = 10
+stream_idle_timeout_ms = 900000
