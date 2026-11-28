@@ -1,6 +1,7 @@
 # When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction
 
-[![arXiv](https://img.shields.io/badge/arXiv-Preprint-b31b1b.svg)](#citation)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.33893-b31b1b.svg)](https://arxiv.org/abs/2611.33893)
+[![HTML Paper](https://img.shields.io/badge/HTML-arXiv%20v1-blue.svg)](https://arxiv.org/html/2611.33893v1)
 [![Hugging Face Dataset](https://img.shields.io/badge/🤗%20Dataset-subagent--study--data-FFD21E.svg)](https://huggingface.co/datasets/cogito233/subagent-study-data)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -91,8 +92,9 @@ pip install -r requirements.txt
   title={When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction},
   author={Zhiheng Lyu and Chengyu Yin and Lingming Zhang},
   year={2026},
-  eprint={XXXX.XXXXX},
+  eprint={2611.33893},
   archivePrefix={arXiv},
-  primaryClass={cs.SE}
+  primaryClass={cs.MA},
+  url={https://arxiv.org/abs/2611.33893}
 }
 ```
